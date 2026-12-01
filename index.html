@@ -1,0 +1,666 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Suraiya Tasnim Nabila | Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --pink: #e9a9d5;
+            --purple: #9675bd;
+            --light: #fbf1fc;
+            --dark: #493653;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #fffaff;
+            color: var(--dark);
+            line-height: 1.7;
+        }
+
+        /* Navbar */
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 8%;
+            background: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 15px #ead8eb;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--purple);
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #d477b9;
+        }
+
+        /* Hero */
+
+        .hero {
+            min-height: 90vh;
+            padding: 70px 10%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            background: linear-gradient(
+                135deg,
+                #fff7fd,
+                #eee5fa
+            );
+        }
+
+        .hero-text {
+            max-width: 600px;
+        }
+
+        .hero-text h3 {
+            color: var(--purple);
+            font-size: 21px;
+        }
+
+        .hero-text h1 {
+            font-size: 46px;
+            margin: 12px 0;
+            color: var(--dark);
+        }
+
+        .hero-text h2 {
+            color: #c477b6;
+            font-size: 28px;
+        }
+
+        .hero-text p {
+            color: #74647b;
+            margin: 20px 0;
+            font-size: 17px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background: var(--purple);
+            color: white;
+            border-radius: 30px;
+            text-decoration: none;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #d477b9;
+            transform: translateY(-3px);
+        }
+
+        .profile-circle {
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: linear-gradient(
+                135deg,
+                var(--pink),
+                var(--purple)
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 75px;
+            font-weight: bold;
+            box-shadow: 0 10px 35px #d9b6dc;
+            flex-shrink: 0;
+        }
+
+        /* Common Sections */
+
+        section {
+            padding: 80px 10%;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--purple);
+            font-size: 35px;
+            margin-bottom: 40px;
+        }
+
+        /* About */
+
+        .about {
+            max-width: 850px;
+            margin: auto;
+            text-align: center;
+        }
+
+        .about p {
+            color: #75677b;
+            font-size: 17px;
+        }
+
+        /* Goals */
+
+        .goals {
+            background: #fcf3fc;
+        }
+
+        .goal-container {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(200px, 1fr)
+            );
+            gap: 22px;
+        }
+
+        .goal-card {
+            padding: 28px;
+            background: white;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #eadbea;
+            transition: 0.3s;
+        }
+
+        .goal-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .goal-card h3 {
+            color: var(--purple);
+            margin-bottom: 10px;
+        }
+
+        .goal-icon {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        /* Education */
+
+        .edu-card {
+            max-width: 650px;
+            margin: auto;
+            padding: 30px;
+            background: white;
+            border-left: 5px solid var(--pink);
+            border-radius: 12px;
+            box-shadow: 0 5px 20px #eadbea;
+        }
+
+        .edu-card h3 {
+            color: var(--purple);
+        }
+
+        /* Skills */
+
+        .skills {
+            background: #fcf3fc;
+        }
+
+        .skill-container {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(150px, 1fr)
+            );
+            gap: 20px;
+        }
+
+        .skill {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            font-weight: bold;
+            color: var(--purple);
+            box-shadow: 0 5px 15px #eadbea;
+            transition: 0.3s;
+        }
+
+        .skill:hover {
+            transform: translateY(-7px);
+            background: #f0d9ef;
+        }
+
+        /* Projects */
+
+        .project-container {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fit,
+                minmax(220px, 1fr)
+            );
+            gap: 25px;
+        }
+
+        .project-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px #eadbea;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .project-card h3 {
+            color: var(--purple);
+            margin-bottom: 10px;
+        }
+
+        /* Contact */
+
+        .contact {
+            background: #fcf3fc;
+            text-align: center;
+        }
+
+        .contact p {
+            margin: 15px;
+        }
+
+        .contact a {
+            color: var(--purple);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Footer */
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* Responsive Design */
+
+        @media (max-width: 768px) {
+
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
+
+            nav a {
+                font-size: 13px;
+            }
+
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                padding: 50px 7%;
+            }
+
+            .hero-text h1 {
+                font-size: 33px;
+            }
+
+            .hero-text h2 {
+                font-size: 23px;
+            }
+
+            .profile-circle {
+                width: 190px;
+                height: 190px;
+                font-size: 55px;
+            }
+
+            section {
+                padding: 60px 7%;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+
+    <header>
+
+        <div class="logo">Nabila.</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#goals">Goals</a>
+            <a href="#education">Education</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Home Section -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-text">
+
+            <h3>Hello! Welcome to My Portfolio 💜</h3>
+
+            <h1>I'm Suraiya Tasnim Nabila</h1>
+
+            <h2>Future Web Developer</h2>
+
+            <p>
+                I am a Computer Science and Engineering
+                (CSE) student.
+
+                My dream is to become a professional
+                Web Developer, achieve a CGPA of 4.00
+                and build amazing websites.
+            </p>
+
+            <a href="#about" class="btn">
+                Discover More
+            </a>
+
+        </div>
+
+        <div class="profile-circle">
+            SN
+        </div>
+
+    </section>
+
+
+    <!-- About Section -->
+
+    <section id="about">
+
+        <h2 class="section-title">About Me</h2>
+
+        <div class="about">
+
+            <p>
+                Assalamu Alaikum!
+
+                I am Suraiya Tasnim Nabila,
+                a Computer Science and Engineering student.
+
+                I am passionate about learning technology
+                and exploring the world of programming.
+
+                My biggest dream is to become a professional
+                Web Developer and create beautiful,
+                user-friendly websites.
+
+                I am currently learning C Programming,
+                Python, HTML and CSS.
+
+                My academic goal is to achieve a CGPA of 4.00.
+
+                I believe in consistency, hard work
+                and continuous learning.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Goals Section -->
+
+    <section class="goals" id="goals">
+
+        <h2 class="section-title">My Dreams & Goals</h2>
+
+        <div class="goal-container">
+
+            <div class="goal-card">
+
+                <div class="goal-icon">🎓</div>
+
+                <h3>CGPA 4.00</h3>
+
+                <p>
+                    My academic goal is to achieve
+                    a perfect CGPA of 4.00.
+                </p>
+
+            </div>
+
+            <div class="goal-card">
+
+                <div class="goal-icon">💻</div>
+
+                <h3>Web Developer</h3>
+
+                <p>
+                    My dream is to become
+                    a professional Web Developer.
+                </p>
+
+            </div>
+
+            <div class="goal-card">
+
+                <div class="goal-icon">🌱</div>
+
+                <h3>Continuous Learning</h3>
+
+                <p>
+                    I want to learn new skills
+                    and improve myself every day.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Education Section -->
+
+    <section id="education">
+
+        <h2 class="section-title">My Education</h2>
+
+        <div class="edu-card">
+
+            <h3>Bachelor of Science in CSE</h3>
+
+            <p>
+                Department of Computer Science
+                and Engineering
+            </p>
+
+            <p>University Student</p>
+
+            <p>Currently Studying</p>
+
+            <p>Academic Goal: CGPA 4.00</p>
+
+        </div>
+
+    </section>
+
+
+    <!-- Skills Section -->
+
+    <section class="skills" id="skills">
+
+        <h2 class="section-title">My Learning Skills</h2>
+
+        <div class="skill-container">
+
+            <div class="skill">C Programming</div>
+
+            <div class="skill">Python</div>
+
+            <div class="skill">HTML</div>
+
+            <div class="skill">CSS</div>
+
+            <div class="skill">Git & GitHub</div>
+
+            <div class="skill">Microsoft Word</div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Projects Section -->
+
+    <section id="projects">
+
+        <h2 class="section-title">My Projects</h2>
+
+        <div class="project-container">
+
+            <div class="project-card">
+
+                <h3>Personal Portfolio</h3>
+
+                <p>
+                    My personal portfolio website
+                    created using HTML and CSS.
+                </p>
+
+            </div>
+
+            <div class="project-card">
+
+                <h3>C Programming</h3>
+
+                <p>
+                    Practicing basic programming,
+                    loops, arrays and functions.
+                </p>
+
+            </div>
+
+            <div class="project-card">
+
+                <h3>Python Learning</h3>
+
+                <p>
+                    Exploring Python basics
+                    and solving beginner problems.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- Contact Section -->
+
+    <section class="contact" id="contact">
+
+        <h2 class="section-title">Contact Me</h2>
+
+        <p>
+            Let's connect and learn together! 💜
+        </p>
+
+        <p>
+            GitHub:
+            <a href="https://github.com/"
+               target="_blank">
+                My GitHub
+            </a>
+        </p>
+
+        <p>
+            LinkedIn:
+            <a href="https://www.linkedin.com/"
+               target="_blank">
+                My LinkedIn
+            </a>
+        </p>
+
+        <p>
+            Email:
+            <a href="mailto:your-email@example.com">
+                your-email@example.com
+            </a>
+        </p>
+
+    </section>
+
+
+    <!-- Footer -->
+
+    <footer>
+
+        <p>
+            &copy; <span id="year"></span>
+            Suraiya Tasnim Nabila.
+        </p>
+
+        <p>Dream. Learn. Code. Create. 💜</p>
+
+    </footer>
+
+
+    <!-- JavaScript -->
+
+    <script>
+
+        // Automatic current year
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+        // Welcome message
+
+        console.log(
+            "Welcome to Suraiya Tasnim Nabila's Portfolio!"
+        );
+
+    </script>
+
+</body>
+</html>
